@@ -18,7 +18,13 @@ Changes text leading. Animatable by \t.
 
 *Example*
 
+`{\r\fsvp0}\fsvp0{\r\fsvp10}\fsvp10{\r\fsvp-10}\fsvp-10`
+
 ![fsvp example](https://mirrors.vmoe.info/vsfiltermod/doc/img/1.jpg)
+
+`{\r\fsvp10}\fsvp10{\r\frz10}\frz10{\r\fsvp0}\fsvp0{\r\fsvp-10}\fsvp-10`
+
+![fsvp example 2](https://mirrors.vmoe.info/vsfiltermod/doc/img/2.jpg)
 
 ##  Baseline obliquity 
  \frs<angle>
@@ -27,12 +33,24 @@ Character's baseline obliquity. Rotation anchor depends from style definition an
 
 *Example*
 
+`{\frs90\frz-90}\frs90\frz-90`
+
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/3.jpg)
+
+`{\frs45\frz-45\fsp5}\frs45\frz-45\fsp5`
+
+![](https://mirrors.vmoe.info/vsfiltermod/doc/img/4.jpg)
 
 ##  Z coordinate 
 `\z<arg>`
 
 Sets z coordinate. It may be signified as a distance from screen to text. It's noticeable in case of using \frx and \fry tags. Animatable by \t.
+
+*Example*
+
+`{\z100\t(\z0\frx360)}a`
+
+`{\z100\t(\z0\fry360)}a`
 
 ##  Distortion 
 `\distort(u1,v1,u2,v2,u3,v3)`
@@ -43,7 +61,15 @@ Distorts text by moving corner pins to specifed relative coordinates. Animatable
 
 *Example*
 
+```
+{\distort(1,0,1.2,1,-0.2,1)}\distort(1,0,1.2,1,-0.2,1)
+{\distort(1,-0.3,1,1.3,0,1)}\distort(1,-0.3,1,1.3,0,1)
+{\distort(1,0,1.1,1,0.1,1)}\distort(1,0,1.1,1,0.1,1)
+```
+
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/ce9b31019906.png)
+
+
 
 ##  Boundaries deforming 
 `\rnd<arg>`
@@ -58,6 +84,14 @@ Moves border points on random number of pixels from (-arg,arg) interval in selec
 
 *Example*
 
+```
+{\r\rnd1}\rnd1{\r\rndx1}\rndx1{\r\rndy1}\rndy1{\r\rndz1}\rndz1
+{\r\rnd3}\rnd3{\r\rndx3}\rndx3{\r\rndy3}\rndy3{\r\rndz3}\rndz3
+{\r\rnd5}\rnd5{\r\rndx5}\rndx5{\r\rndy5}\rndy5{\r\rndz5}\rndz5
+{\r\rnd10}\rnd10{\r\rndx10}\rndx10{\r\rndy10}\rndy10{\r\rndz10}\rndz10
+{\r\rnd15}\rnd15{\r\rndx15}\rndx15{\r\rndy15}\rndy15{\r\rndz15}\rndz15
+```
+
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/9.jpg)
 
 ##  Gradients 
@@ -70,6 +104,15 @@ Creates gradients by using anchor colors or opacity levels. May be slow. Animata
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/6e0b6374e7f9.png)
 
 *Example*
+
+```
+{\1vc(&H00FFFF&,&HFFFF00&,&HFF00FF&,&H000000&)}\1vc(&H00FFFF&,&HFFFF00&,&HFF00FF&,&H000000&)
+{\1vc(&H00FFFF&,&H000000&,&H00FFFF&,&H000000&)}\1vc(&H00FFFF&,&H000000&,&H00FFFF&,&H000000&)
+{\1vc(&HFFFFFF&,&HFFFFFF&,&H000000&,&H000000&)}\1vc(&HFFFFFF&,&HFFFFFF&,&H000000&,&H000000&)
+{\1vc(&H0000FF&,&H000000&,&H000000&,&H0000FF&)}\1vc(&H0000FF&,&H000000&,&H000000&,&H0000FF&)
+{\3va(&HFF&,&HFF&,&H00&,&H00&)}\3va(&HFF&,&HFF&,&H00&,&H00&)
+{\3va(&HFF&,&H00&,&HFF&,&H00&)}\3va(&HFF&,&H00&,&HFF&,&H00&)
+```
 
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/fff25b6247fd.png)
 
@@ -113,3 +156,9 @@ It performs subtitle position shaking. First four parameters adjust maximum offs
 `\movevc(x1,y1,x2,y2[,t1,t2])`
 
 It moves vector clips (\clip, \iclip) independently to subtitles (unaffected by \move or \pos). Parameters are same to \move. Pixel precision.
+
+*Example*
+
+`{\pos(80,140)\movevc(0,-60,0,60)\clip(m 46 84 l 120 141 146 206 188 144 268 102 155 130)}Nya`
+
+![](https://mirrors.vmoe.info/vsfiltermod/doc/img/14.gif)
