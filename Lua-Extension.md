@@ -207,6 +207,8 @@ Function should return table with new line style information (only needed fields
  * "customtransform" (string) - custom point transformation function name, which called instead main transformation function (for vector clip);
 
 ## Colorizing realization
+> (Note: Not yet merged)
+
 Function for specifying individual pixels color.
 ```
 function colorizer(line,rend)
