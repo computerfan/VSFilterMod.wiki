@@ -46,67 +46,67 @@ end
 
 Arguments of tag function:
  * line - table with current line information:
-  * "time" - time from start of line;
-  * "start" - line start time;
-  * "end" - line end time;
-  * "length" - line duration;
-  * "id" - line unique index;
-  * ["animate"] - (0..1) percent of animation through \t tag (only for tags inside \t) 
-  * "user" - table with user data for this line
+    * "time" - time from start of line;
+    * "start" - line start time;
+    * "end" - line end time;
+    * "length" - line duration;
+    * "id" - line unique index;
+    * ["animate"] - (0..1) percent of animation through \t tag (only for tags inside \t) 
+    * "user" - table with user data for this line
 
  * args - all tag arguments (as strings) from subtitle file
 \somemethod(123, 22, adf) call in lua as somemethod(line, "123", "22", "adf")
 
 Function should return table with new line style information (only needed fields):
  * "style" - table with new style information:
-  * "fs"        (number) - font size (\fs)
-  * "bold"      (bool)   - bold (\b)
-  * "italic"    (bool)   - italic (\i)
-  * "underline" (bool)   - underline (\u)
-  * "strikeout" (bool)   - strikeout (\s)
-  * "blur"      (number) - gaussian blur (\blur)
-  * "be"        (number) - edge blur (\be)
-  * "frx"       (number) - rotation x (\frx)
-  * "fry"       (number) - rotation y (\fry)
-  * "frz"       (number) - rotation z (\frz)
-  * "fax"       (number) - shearing x (\fax)
-  * "fay"       (number) - shearing y (\fay)
-  * "fscx"      (number) - scale x (\fscx)
-  * "fscy"      (number) - scale y (\fscy)
-  * "fsc"       (number) - scale (\fsc)
-  * "shadx"     (number) - shadow x (\shadx)
-  * "shady"     (number) - shadow y (\shady)
-  * "shad"      (number) - shadow (\shad)
-  * "bordx"     (number) - outline size x (\bordx)
-  * "bordy"     (number) - outline size y (\bordy)
-  * "bord"      (number) - outline size (\bord)
-  * "a1"        (number) - primary alpha (\1a)
-  * "a2"        (number) - secondary alpha (\2a)
-  * "a3"        (number) - outline alpha (\3a)
-  * "a4"        (number) - shadow alpha (\4a)
-  * "c1"        (number) - primary color (\1c)
-  * "c2"        (number) - secondary color (\2c)
-  * "c3"        (number) - outline color (\3c)
-  * "c4"        (number) - shadow color (\4c)
-  * "rndx"      (number) - random x (\rndx)
-  * "rndy"      (number) - random y (\rndy)
-  * "rndz"      (number) - random z (\rndz)
-  * "rnd"       (number) - random (\rnd)
-  * "fsp"       (number) - horisontal spacing (\fsp)
-  * "fsvp"      (number) - vertical spacing (\fsvp)
-  * "frs"       (number) - symbol rotation (\frs)
+    * "fs"        (number) - font size (\fs)
+    * "bold"      (bool)   - bold (\b)
+    * "italic"    (bool)   - italic (\i)
+    * "underline" (bool)   - underline (\u)
+    * "strikeout" (bool)   - strikeout (\s)
+    * "blur"      (number) - gaussian blur (\blur)
+    * "be"        (number) - edge blur (\be)
+    * "frx"       (number) - rotation x (\frx)
+    * "fry"       (number) - rotation y (\fry)
+    * "frz"       (number) - rotation z (\frz)
+    * "fax"       (number) - shearing x (\fax)
+    * "fay"       (number) - shearing y (\fay)
+    * "fscx"      (number) - scale x (\fscx)
+    * "fscy"      (number) - scale y (\fscy)
+    * "fsc"       (number) - scale (\fsc)
+    * "shadx"     (number) - shadow x (\shadx)
+    * "shady"     (number) - shadow y (\shady)
+    * "shad"      (number) - shadow (\shad)
+    * "bordx"     (number) - outline size x (\bordx)
+    * "bordy"     (number) - outline size y (\bordy)
+    * "bord"      (number) - outline size (\bord)
+    * "a1"        (number) - primary alpha (\1a)
+    * "a2"        (number) - secondary alpha (\2a)
+    * "a3"        (number) - outline alpha (\3a)
+    * "a4"        (number) - shadow alpha (\4a)
+    * "c1"        (number) - primary color (\1c)
+    * "c2"        (number) - secondary color (\2c)
+    * "c3"        (number) - outline color (\3c)
+    * "c4"        (number) - shadow color (\4c)
+    * "rndx"      (number) - random x (\rndx)
+    * "rndy"      (number) - random y (\rndy)
+    * "rndz"      (number) - random z (\rndz)
+    * "rnd"       (number) - random (\rnd)
+    * "fsp"       (number) - horisontal spacing (\fsp)
+    * "fsvp"      (number) - vertical spacing (\fsvp)
+    * "frs"       (number) - symbol rotation (\frs)
 
  * "pos" - table with new line position
-  * "x"         (number) - x position
-  * "y"         (number) - y position
+    * "x"         (number) - x position
+    * "y"         (number) - y position
 
  * "org" - table with new line origin
-- "x"         (number) - x origin position
-- "y"         (number) - y origin position
+    - "x"         (number) - x origin position
+    - "y"         (number) - y origin position
 
  * "vcpos" - table with new vector clip position
-  * "x"         (number) - x vc position
-  * "y"         (number) - y vc position
+    * "x"         (number) - x vc position
+    * "y"         (number) - y vc position
 
  * "user" - user table with any data, will be transmitted to all next functions of this line as argument (line.user)
 
@@ -129,34 +129,34 @@ All coordinates (x and y) are multiplied by 8 (overscale).
 Arguments of transform function:
 line - table with current line information:
  * "layer" - active layer: 1 - text, 3 - outline, 4 - shadow, 5 - opaque box, 6 - clip;
-  * "id"    - line unique index;
-  * "minx"  - minimal x value
-  * "miny"  - minimal y value
-  * "maxx"  - maximal x value
-  * "maxy"  - maximal y value
+    * "id"    - line unique index;
+    * "minx"  - minimal x value
+    * "miny"  - minimal y value
+    * "maxx"  - maximal x value
+    * "maxy"  - maximal y value
 
-  * "frx"   - x rotation angle (degree)
-  * "fry"   - y rotation angle (degree)
-  * "frz"   - z rotation angle (degree)
+    * "frx"   - x rotation angle (degree)
+    * "fry"   - y rotation angle (degree)
+    * "frz"   - z rotation angle (degree)
 
-  * "fscx"  - x scale (100 == normal)
-  * "fscy"  - y scale (100 == normal)
- 
-  * "fax"   - x shearing
-  * "fay"   - y shearing
+    * "fscx"  - x scale (100 == normal)
+    * "fscy"  - y scale (100 == normal)
+    
+    * "fax"   - x shearing
+    * "fay"   - y shearing
 
   * "size"  - table with size information:
-   * "w"   - width
-   * "h"   - height
+    * "w"   - width
+    * "h"   - height
 
   * "pos"   - table with point position
-   * "x"   - x coordinate
-   * "y"   - y coordinate
-   * "z"   - z coordinate
+    * "x"   - x coordinate
+    * "y"   - y coordinate
+    * "z"   - z coordinate
 
   * "org"   - table with line origin
-   * "x"   - x coordinate
-   * "y"   - y coordinate
+    * "x"   - x coordinate
+    * "y"   - y coordinate
 
   * "user"  - table with user info (please, get and modify table from line.user, if it exists)
 
@@ -179,35 +179,34 @@ line - table with current line information:
 
 Function should return table with new line style information (only needed fields):
  * "style" - table with new style information:
-  * "frx"       (number) - rotation x (\frx)
-  * "fry"       (number) - rotation y (\fry)
-  * "frz"       (number) - rotation z (\frz)
-  * "fax"       (number) - shearing x (\fax)
-  * "fay"       (number) - shearing y (\fay)
-  * "fscx"      (number) - scale x (\fscx)
-  * "fscy"      (number) - scale y (\fscy)
-  * "fsc"       (number) - scale (\fsc)
-  * "rndx"      (number) - random x (\rndx)
-  * "rndy"      (number) - random y (\rndy)
-  * "rndz"      (number) - random z (\rndz)
-  * "rnd"       (number) - random (\rnd)
+    * "frx"       (number) - rotation x (\frx)
+    * "fry"       (number) - rotation y (\fry)
+    * "frz"       (number) - rotation z (\frz)
+    * "fax"       (number) - shearing x (\fax)
+    * "fay"       (number) - shearing y (\fay)
+    * "fscx"      (number) - scale x (\fscx)
+    * "fscy"      (number) - scale y (\fscy)
+    * "fsc"       (number) - scale (\fsc)
+    * "rndx"      (number) - random x (\rndx)
+    * "rndy"      (number) - random y (\rndy)
+    * "rndz"      (number) - random z (\rndz)
+    * "rnd"       (number) - random (\rnd)
 
  * "pos" - table with new line position
-  * "x"         (number) - x position
-  * "y"         (number) - y position
+    * "x"         (number) - x position
+    * "y"         (number) - y position
 
  * "org" - table with new line origin
-  * "x"         (number) - x origin position
-  * "y"         (number) - y origin position
+    * "x"         (number) - x origin position
+    * "y"         (number) - y origin position
 
- * "user" - user table with any data, will be transmitted to all next functions of this line as argument (line.user)
+    * "user" - user table with any data, will be transmitted to all next functions of this line as argument (line.user)
 
- * "beforetransform" (string) - custom point transformation function name, which called before main transformation function (for vector clip);
- * "aftertransform"  (string) - custom point transformation function name, which called after main transformation function (for vector clip);
- * "customtransform" (string) - custom point transformation function name, which called instead main transformation function (for vector clip);
+    * "beforetransform" (string) - custom point transformation function name, which called before main transformation function (for vector clip);
+    * "aftertransform"  (string) - custom point transformation function name, which called after main transformation function (for vector clip);
+    * "customtransform" (string) - custom point transformation function name, which called instead main transformation function (for vector clip);
 
 ## Colorizing realization
-> (Note: Not yet merged)
 
 Function for specifying individual pixels color.
 ```
@@ -218,17 +217,17 @@ end
 
 Arguments of colorizer function:
  * "line" - line options
-  * "id"     - line unique index;
-  * "layer"  - active layer: 1 - text, 3 - outline, 4 - shadow, 5 - opaque box;
-  * "width"  - image width;
-  * "height" - image height;
-  * "gran"   - position of border (in \k tag) between primary and secondary colors;
-  * "c1"     - primary color;
-  * "c2"     - secondary color;
-  * "a1"     - primary alpha;
-  * "a2"     - secondary alpha;
-  * "user"   - table with user info.
+     * "id"     - line unique index;
+     * "layer"  - active layer: 1 - text, 3 - outline, 4 - shadow, 5 - opaque box;
+     * "width"  - image width;
+     * "height" - image height;
+     * "gran"   - position of border (in \k tag) between primary and secondary colors;
+     * "c1"     - primary color;
+     * "c2"     - secondary color;
+     * "a1"     - primary alpha;
+     * "a2"     - secondary alpha;
+     * "user"   - table with user info.
 
  * "rend" - renderer object
-  * "get"    - function for getting color from surface (local alpha, color = rend:get(x,y))
-  * "mix"    - function for mixing specified color with color from surface (rend:mix(x, y, color, alpha))
+     * "get"    - function for getting color from surface (local alpha, color = rend:get(x,y))
+     * "mix"    - function for mixing specified color with color from surface (rend:mix(x, y, color, alpha))
