@@ -162,6 +162,14 @@ It moves vector clips (\clip, \iclip) independently to subtitles (unaffected by 
 
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/14.gif)
 
+## Lua Extension
+
+`\lua(somemethod, args)`
+
+`\somemethod(args)`
+
+Used to custom tag and call _somemethod_ function defined in a Lua file. See [Lua-Extension page](Lua-Extension).
+
 # New tags in Vmoe mod
 
 ## Orthogonal projection
@@ -208,7 +216,7 @@ Available mode: normal, **over**lay, **add**, **sub**stract, **mult**iply, **scr
 
 `\blend<[0-6]>` - [0-6]: index in available mode
 
-`\blend<bold_part_of_available_mode>`
+`\blend(<bold_part_of_available_mode>)`
 
 Decide how to composit RGB colours instead of just alpha blending. Can be applied on textures defined by \img tags.
 
