@@ -1,6 +1,3 @@
-#summary List of new tags this Mod brings.
-#labels Featured
-
 # List of new override tags
 
 ##  Font scale 
@@ -9,6 +6,7 @@
 Similar to aggregate \fscx<scale>\fscy<scale>. Animatable by \t.
 
 *Example*
+
 `\fsc200` — make the text double size.
 
 ##  Leading 
@@ -134,6 +132,7 @@ and`{\3vc(&HFF00FF&,&HFFFF00&,&H00FFFF&,&HFFFFFF&)\1img(Z:/subs/as.png,0,0)\pos(
 It works like \move but now it's possible to use rounded, oval or spiral trajectories.
 
 *Example*
+
 `\mover(10,10,60,60,0,0,0,0)` — it's equivalent to \move(10,10,60,60).
    
 `\mover(0,0,0,0,-90,0,150,150)` — moves relatively to upper left screen corner along an arc of a circle (-90,0) with radius 150 points.
@@ -162,3 +161,79 @@ It moves vector clips (\clip, \iclip) independently to subtitles (unaffected by 
 `{\pos(80,140)\movevc(0,-60,0,60)\clip(m 46 84 l 120 141 146 206 188 144 268 102 155 130)}Nya`
 
 ![](https://mirrors.vmoe.info/vsfiltermod/doc/img/14.gif)
+
+# New tags in Vmoe mod
+
+## Orthogonal projection
+
+`\ortho0` - default perspective projection
+
+`\ortho1` - orthogonal projection
+
+*Example*
+
+`{\ortho1\frx45\fry45\t(\fry405\fry360)}ortho1`
+
+`{\ortho0\frx45\fry45\t(\fry405\fry360)}ortho0`
+
+![ortho_sample](https://user-images.githubusercontent.com/6381290/179325347-0c06f903-36d2-44e4-a4d1-d2f3f26b1d97.gif)
+
+## Directional blur
+
+`\xblur<arg>`
+
+`\yblur<arg>`
+
+Similar to \blur but only blurs in x or y direction. Animatable by \t.
+
+![blur_sample](https://user-images.githubusercontent.com/6381290/179325320-a787db20-b13a-4137-8e53-96f71f83bf26.png)
+
+## Indents
+
+`\fshp<indents>`
+
+Change text indents. Behaviour like \fsvp, but spacing horizontally. Animatable by \t.
+
+## Blending mode
+
+Available mode: normal, **over**lay, **add**, **sub**stract, **mult**iply, **scr**een, **diff**erence
+
+`\blend<[0-6]>` - [0-6]: index in available mode
+
+`\blend<bold_part_of_available_mode>`
+
+Decide how to composit RGB colours instead of just alpha blending. Can be applied on textures defined by \img tags.
+
+Note: Blending colours from video is currently not supported. You should only see blending with video in Aegisub through CSRI.
+
+*Example*
+
+Blend_modes_1.png ([source](https://en.wikipedia.org/wiki/Blend_modes#/media/File:Blend_modes_1.-top-layer.jpg))
+
+![Blend_modes_1](https://user-images.githubusercontent.com/6381290/179326783-80cb4043-9804-4192-bea7-4324e3e439e6.png)
+
+Blend_modes_2.png ([source](https://en.wikipedia.org/wiki/Blend_modes#/media/File:Blend_modes_2.-bottom-layer.jpg))
+
+![Blend_modes_2](https://user-images.githubusercontent.com/6381290/179326789-38ed2b8a-c24d-4398-b568-99fe766b2646.png)
+
+```
+{\fad(1000,1000)\p1\bord0\shad0\1img(Blend_modes_1.png)\fshp-0\fsvp120}m 0 0 l 0 461 l 463 461 l 463 0
+{\fad(1000,1000)\p1\bord0\shad0\1img(Blend_modes_1.png)\fshp-480\fsvp120}m 0 0 l 0 461 l 463 461 l 463 0
+{\fad(1000,1000)\p1\bord0\shad0\1img(Blend_modes_1.png)\fshp-960\fsvp120}m 0 0 l 0 461 l 463 461 l 463 0
+{\fad(1000,1000)\p1\bord0\shad0\1img(Blend_modes_1.png)\fshp-0\fsvp720}m 0 0 l 0 461 l 463 461 l 463 0
+{\fad(1000,1000)\p1\bord0\shad0\1img(Blend_modes_1.png)\fshp-480\fsvp720}m 0 0 l 0 461 l 463 461 l 463 0
+{\fad(1000,1000)\p1\bord0\shad0\1img(Blend_modes_1.png)\fshp-960\fsvp720}m 0 0 l 0 461 l 463 461 l 463 0
+{\blend1\p1\bord0\shad0\1img(Blend_modes_2.png)\fshp-0\fsvp120}m 0 0 l 0 461 l 463 461 l 463 0
+{\blend2\p1\bord0\shad0\1img(Blend_modes_2.png)\fshp-480\fsvp120}m 0 0 l 0 461 l 463 461 l 463 0
+{\blend3\p1\bord0\shad0\1img(Blend_modes_2.png)\fshp-960\fsvp120}m 0 0 l 0 461 l 463 461 l 463 0
+{\blend(mult)\p1\bord0\shad0\1img(Blend_modes_2.png)\fshp-0\fsvp720}m 0 0 l 0 461 l 463 461 l 463 0
+{\blend(scr)\p1\bord0\shad0\1img(Blend_modes_2.png)\fshp-480\fsvp720}m 0 0 l 0 461 l 463 461 l 463 0
+{\blend6\p1\bord0\shad0\1img(Blend_modes_2.png)\fshp-960\fsvp720}m 0 0 l 0 461 l 463 461 l 463 0
+{\fshp-0\fsvp0}overlay\N1
+{\fshp-480\fsvp0}add\N2
+{\fshp-960\fsvp0}substract\N3
+{\fshp-0\fsvp600}multiply\N4
+{\fshp-480\fsvp600}screen\N5
+{\fshp-960\fsvp600}difference\N6
+```
+![img000064](https://user-images.githubusercontent.com/6381290/179327134-14e7f0f2-5a15-4e0b-bec3-ade3405d923e.png)
