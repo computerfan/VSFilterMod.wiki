@@ -186,6 +186,14 @@ It moves vector clips (\clip, \iclip) independently to subtitles (unaffected by 
 
 Similar to \blur but only blurs in x or y direction. Animatable by \t.
 
+*Example*
+
+```
+{\yblur20\bord0}\yblur20\bord0{\r\xblur20\bord0} \xblur20\bord0{\r\blur20\bord0} \blur20\bord0
+{\yblur5\bord0}\yblur5\bord0{\r\xblur5\bord0} \xblur5\bord0{\r\blur5\bord0} \blur5\bord0
+{\yblur2\bord0}\yblur2\bord0{\r\xblur2\bord0} \xblur2\bord0{\r\blur2\bord0} \blur2\bord0
+```
+
 ![blur_sample](https://user-images.githubusercontent.com/6381290/179325320-a787db20-b13a-4137-8e53-96f71f83bf26.png)
 
 ## Indents
