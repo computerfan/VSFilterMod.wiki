@@ -1,3 +1,5 @@
+> This page lists the tags as they were in r5.2.7b. The list for the newest release, with pictures and the version each tag came in, is [docs/tags.md](https://github.com/computerfan/VSFilterMod/blob/master/docs/tags.md) in the repository.
+
 # List of new override tags
 
 ##  Font scale 

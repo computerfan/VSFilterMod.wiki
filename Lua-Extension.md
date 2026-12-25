@@ -1,3 +1,5 @@
+> This page describes the Lua extension of r5.2.7b. From r5.3.1-vmod on Lua scripts are not read any more: a script brings its own tags instead. How to write a Lua effect as such a tag is in [docs/lua-extension.md](https://github.com/computerfan/VSFilterMod/blob/master/docs/lua-extension.md) in the repository, which also keeps the text of this page.
+
 ## Introduction
 Lua extension allows:
 - redefinition line style from lua script;
